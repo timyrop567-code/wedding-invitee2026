@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение | Софья & Тимургали</title>
+    <!-- Подключаем красивые шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #d4af37; /* Золотой */
+            --text-color: #1a1a1a;
+            --fallback-bg: #f0f4f8; 
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            
+            /* --- НАСТРОЙКА ФОНА --- */
+            background-image: url('my-watercolor.jpg'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-color: var(--fallback-bg);
+        }
+
+        /* Затемнение поверх фона */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(244, 241, 234, 0.85); 
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        section.screen {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- ОБЩИЕ СТИЛИ (ЛОГО, КНОПКИ) --- */
+        .header-official {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ccc;
+            position: relative;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+            min-width: 0;
+        }
+        .logo-img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+        .barcode-corner {
+            width: 180px;
+            height: auto;
+            position: absolute;
+            top: -10px;
+            right: 0;
+            z-index: 10;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));
+            transform: rotate(-3deg);
+        }
+        .barcode-corner img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        h1.official-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--text-color);
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+        }
+        .notice-text {
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+        .notice-text strong { color: var(--primary-color); }
+        .zags-block {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        .zags-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #333;
+            max-width: 300px;
+        }
+        .stamp-circle {
+            width: 140px;
+            height: 140px;
+            border: 4px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .stamp-circle::before {
+            content: 'Исангуловы';
+            position: absolute;
+            top: 12px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--primary-color);
+            transform: rotate(-10deg);
+        }
+        .stamp-circle::after {
+            content: 'Приглашены на Свадьбу';
+            position: absolute;
+            bottom: 12px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--primary-color);
+            transform: rotate(10deg);
+        }
+        .stamp-center-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-color);
+            line-height: 1;
+        }
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        .countdown-item { text-align: center; }
+        .value {
+            display: block;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-color);
+            font-family: 'Cormorant Garamond', serif;
+            line-height: 1;
+        }
+        .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #666;
+        }
+        .nav-btn {
+            margin-top: 50px;
+            padding: 15px 50px;
+            background: transparent;
+            border: 2px solid var(--text-color);
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+        }
+        .nav-btn:hover {
+            background: var(--text-color);
+            color: #fff;
+        }
+        .couple-photo-container {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            margin: 0 auto 40px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+        .couple-photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .white-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+            position: relative;
+            z-index: 2;
+        }
+        .final-photos {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+        .final-photo-item {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 5px solid var(--primary-color);
+        }
+        .final-photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- СТИЛИ ДЛЯ БЛОКА "ПЛЯЖНЫЙ СЕКРЕТ" --- */
+        section#beach-secret-block {
+            position: relative;
+            z-index: 2;
+            padding: 60px 20px;
+            background-color: #fff;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+
+        .beach-secret-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .beach-secret-text h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .beach-secret-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        .beach-secret-text ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        .beach-secret-text li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .beach-photo-wrapper {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            height: 100%;
+            min-height: 400px;
+            border: 4px solid #d4af37;
+        }
+
+        .beach-photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .beach-photo-wrapper:hover img {
+            transform: scale(1.05);
+        }
+
+        .wave-line {
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml;utf8,<svg viewBox='0 0 100 20' width='100%' height='30' fill='none' stroke='%23d4af37' stroke-width='2'><path d='M0 10 Q25 20 50 10 T100 10' /></svg>") repeat-x;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 10;
+        }
+
+        .map-btn-wrapper {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .map-btn {
+            background-color: #f1c40f;
+            color: #2c3e50;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.4);
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .map-btn:hover {
+            background-color: #e67e22;
+            transform: translateY(-3px);
+        }
+
+        /* --- СТИЛИ ДЛЯ БЛОКА RSVP (ЯРКИЙ ФОН И ОБЪЕМ) --- */
+        .rsvp-section {
+            background-color: #ffffff; /* Чистый белый вместо бледного */
+            padding: 100px 20px; /* Большие отступы сверху и снизу */
+            position: relative;
+            z-index: 10;
+            /* Мощная тень вокруг всей секции, чтобы она "висела" над фоном */
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25); 
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .rsvp-card {
+            background: #fff;
+            padding: 60px; /* Увеличенные внутренние отступы */
+            border-radius: 25px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            /* Легкая тень внутри карточки для глубины */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+        }
+        
+        .rsvp-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        
+        .rsvp-desc {
+            color: #555;
+            margin-bottom: 50px;
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+        
+        .google-form-btn {
+            background-color: var(--primary-color); /* Золотой цвет кнопки */
+            color: #fff;
+            padding: 25px 60px; /* Крупная кнопка */
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4); /* Тень под кнопкой */
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+        
+        .google-form-btn:hover {
+            background-color: #b5952f;
+            transform: translateY(-5px) scale(1.03); /* Поднимается вверх */
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.6);
+        }
+        
+        .google-form-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .google-form-btn i {
+            font-size: 1.4rem;
+        }
+
+        @media (max-width: 768px) {
+            .beach-secret-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .beach-secret-text h3 {
+                text-align: center;
+            }
+            .header-official { flex-direction: column; align-items: center; text-align: center; }
+            .barcode-corner { position: static; transform: none; margin-top: 20px; width: 140px; }
+            .logo-img { max-width: 100%; }
+            .stamp-circle { width: 120px; height: 120px; }
+            .value { font-size: 2rem; }
+            .couple-photo-container { height: 350px; }
+            .final-photos { gap: 20px; }
+            .final-photo-item { width: 180px; height: 180px; }
+            
+            /* Адаптив для яркой секции */
+            .rsvp-section {
+                padding: 60px 20px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            }
+            .rsvp-card {
+                padding: 40px;
+            }
+            .rsvp-title {
+                font-size: 2.2rem;
+            }
+            .google-form-btn {
+                padding: 20px 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1: ИЗВЕЩЕНИЕ -->
+    <section id="screen1" class="screen">
+        <div class="header-official">
+            <div class="logo-area">
+                <img src="logo-full.png" alt="Логотип" class="logo-img" onerror="this.src='https://via.placeholder.com/500x150.png?text=ЛОГОТИП+НЕ+НАЙДЕН'">
+            </div>
+            <div class="barcode-corner">
+                <img src="barcode.png" alt="Штрих-код" onerror="this.src='https://via.placeholder.com/180x60.png?text=BARCODE'">
+            </div>
+        </div>
+
+        <h1 class="official-title">Извещение</h1>
+        
+        <div class="notice-text">
+            Семья Софьи и Тимургали сообщает, что дело о заключении брачного союза назначено к рассмотрению <strong>21 августа 2026 года в 12:20</strong>.<br><br>
+            В связи с этим Вам необходимо прибыть по адресу:
+        </div>
+
+        <div class="zags-block">
+            <div class="zags-text">
+                📍 Отдел ЗАГС Советского района города Новосибирска
+            </div>
+            <div class="stamp-circle">
+                <div class="stamp-center-text">Исангуловы</div>
+            </div>
+        </div>
+
+        <div class="countdown-container">
+            <div class="countdown-item">
+                <span class="value" id="days1">00</span>
+                <span class="label">Дней</span>
+            </div>
+            <div class="countdown-item">
+                <span class="value" id="hours1">00</span>
+                <span class="label">Часов</span>
+            </div>
+            <div class="countdown-item">
+                <span class="value" id="minutes1">00</span>
+                <span class="label">Минут</span>
+            </div>
+            <div class="countdown-item">
+                <span class="value" id="seconds1">00</span>
+                <span class="label">Сек</span>
+            </div>
+        </div>
+
+        <a href="#screen2" class="nav-btn">Смотреть дальше <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <!-- ЭКРАН 2: ОДНО ГЛАВНОЕ ФОТО -->
+    <section id="screen2" class="screen">
+        <h2>Софья & Тимургали</h2>
+        <p style="margin-bottom: 30px; color: #666;">21 августа 2026</p>
+        <div class="couple-photo-container">
+            <img src="couple-main.jpg" alt="Пара вместе" onerror="this.src='https://via.placeholder.com/800x500.png?text=ФОТО+ПАРЫ'">
+        </div>
+        <a href="#screen3" class="nav-btn" style="margin-top: 40px;">Далее <i class="fas fa-arrow-right"></i></a>
+    </section>
+
+    <!-- ЭКРАН 3: МЕСТО -->
+    <section id="screen3" class="screen">
+        <h2>Место проведения</h2>
+        <div class="white-card">
+            <p style="margin-bottom: 15px; font-size: 1.1rem;">📍 Отдел ЗАГС Советского района города Новосибирска</p>
+            <a href="https://yandex.ru/maps/?text=Отдел ЗАГС Советского района города Новосибирска" target="_blank" class="nav-btn" style="border-color: var(--primary-color); color: var(--primary-color); width: 100%; text-align: center;">Построить маршрут</a>
+        </div>
+        <a href="#screen4" class="nav-btn" style="margin-top: 40px;">Дресс-код <i class="fas fa-tshirt"></i></a>
+    </section>
+
+    <!-- ЭКРАН 4: ДРЕСС-КОД -->
+    <section id="screen4" class="screen">
+        <h2>Дресс-код</h2>
+        <div class="white-card">
+            <p>Мы долго думали, какой установить дресс-код…</p>
+            <p class="highlight" style="font-size: 1.5rem; margin: 20px 0; color: var(--primary-color); font-weight: 700;">И решили — никакого!</p>
+            <p>Есть платье или костюм, который давно ждёт своего звёздного часа? Самое время его выгулять!</p>
+            <p style="margin-top: 20px;">Для нас самое главное — видеть вас красивыми, счастливыми и собой. ❤️</p>
+        </div>
+        <a href="#screen5" class="nav-btn" style="margin-top: 40px;">Расписание <i class="fas fa-clock"></i></a>
+    </section>
+
+    <!-- ЭКРАН 5: РАСПИСАНИЕ -->
+    <section id="screen5" class="screen">
+        <h2>Расписание дня</h2>
+        <div class="white-card">
+            <div style="display:flex; align-items:center; margin-bottom:15px;">
+                <i class="fas fa-clock fa-2x" style="color:var(--primary-color); margin-right:15px; width:30px;"></i>
+                <div><strong>12:20</strong> — Торжественная регистрация брака</div>
+            </div>
+            <div style="display:flex; align-items:center; margin-bottom:15px;">
+                <i class="fas fa-camera fa-2x" style="color:var(--primary-color); margin-right:15px; width:30px;"></i>
+                <div><strong>13:00</strong> — Фотосессия</div>
+            </div>
+            <div style="display:flex; align-items:center; margin-bottom:15px;">
+                <i class="fas fa-car-side fa-2x" style="color:var(--primary-color); margin-right:15px; width:30px;"></i>
+                <div><strong>14:00</strong> — Собираемся в кортеж и отправляемся на банкет</div>
+            </div>
+            <div style="display:flex; align-items:center; margin-bottom:15px;">
+                <i class="fas fa-glass-cheers fa-2x" style="color:var(--primary-color); margin-right:15px; width:30px;"></i>
+                <div><strong>15:00</strong> — Начало банкета</div>
+            </div>
+            <div style="display:flex; align-items:center; margin-bottom:15px;">
+                <i class="fas fa-fire fa-2x" style="color:var(--primary-color); margin-right:15px; width:30px;"></i>
+                <div><strong>22:00</strong> — Завершение праздника</div>
+            </div>
+        </div>
+        <a href="#beach-secret-block" class="nav-btn" style="margin-top: 40px;">Узнать секрет пляжа <i class="fas fa-sun"></i></a>
+    </section>
+
+    <!-- НОВЫЙ БЛОК: ПЛЯЖНЫЙ СЕКРЕТ -->
+    <section id="beach-secret-block" class="screen">
+        <div class="wave-line"></div>
+        <div class="beach-secret-container">
+            <div class="beach-secret-text">
+                <h3>🌊 Маленький секрет…</h3>
+                <p>Мы будем прямо на берегу моря, поэтому если погода нас порадует (а мы очень на это рассчитываем 😄), у каждого будет возможность искупаться.</p>
+                <p>Поэтому не забудьте взять с собой:</p>
+                <ul>
+                    <li>👙 купальник / плавки</li>
+                    <li>🩳 полотенце</li>
+                    <li>🩴 сланцы (по желанию)</li>
+                    <li>☀️ и, конечно же, отличное настроение!</li>
+                </ul>
+                
+                <div class="map-btn-wrapper">
+                    <a href="https://yandex.ru/maps/?text=Дом отдыха «Солнечный», Новосибирск, Софийская улица, 15А" 
+                       target="_blank" 
+                       class="map-btn">
+                        🗺 Построить маршрут до банкета
+                    </a>
+                </div>
+            </div>
+
+            <div class="beach-photo-wrapper">
+                <img src="beach-photo.jpg" alt="Пляж у дома отдыха" onerror="this.src='https://via.placeholder.com/600x400.png?text=ФОТО+ПЛЯЖА'">
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКРАН: ПОДТВЕРЖДЕНИЕ ПРИСУТСТВИЯ (ЯРКИЙ ФОН) -->
+    <section id="screen-rsvp" class="rsvp-section">
+        <div class="rsvp-card">
+            <h2 class="rsvp-title">📝 Подтвердите своё присутствие</h2>
+            <p class="rsvp-desc">
+                Заполните короткую форму, чтобы мы знали, сколько приборов готовить. Это займёт всего 30 секунд.
+            </p>
+            
+            <!-- КНОПКА (Золотой цвет сохранен) -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScKXXFfjJCYbO27Q2zxbPWQHaN-EOJMLoNrelYfc0wpY5NdsQ/viewform?usp=header" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="google-form-btn">
+                <i class="fab fa-google"></i> Пройти опрос
+            </a>
+        </div>
+    </section>
+
+    <!-- ФИНАЛЬНЫЙ ЭКРАН: ДВА ПОРТРЕТА В КРУГАХ -->
+    <section id="final" class="screen">
+        <h1 style="color: var(--primary-color);">Мы будем счастливы разделить этот день вместе с Вами!</h1>
+        <div class="final-photos">
+            <div class="final-photo-item">
+                <img src="portrait1.jpg" alt="Портрет 1" onerror="this.src='https://via.placeholder.com/220x220.png?text=ПОРТРЕТ+1'">
+            </div>
+            <div class="final-photo-item">
+                <img src="portrait2.jpg" alt="Портрет 2" onerror="this.src='https://via.placeholder.com/220x220.png?text=ПОРТРЕТ+2'">
+            </div>
+        </div>
+        <p style="margin-top: 20px;">С любовью, Софья и Тимургали</p>
+    </section>
+
+    <script>
+        // Таймер
+        const weddingDate = new Date("August 21, 2026 12:20:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            if (distance < 0) {
+                document.getElementById("days1").innerText = "00";
+                document.getElementById("hours1").innerText = "00";
+                document.getElementById("minutes1").innerText = "00";
+                document.getElementById("seconds1").innerText = "00";
+                document.querySelector(".countdown-container").innerHTML = "<p style='color:var(--primary-color); font-size:1.5rem;'>Свадьба уже началась!</p>";
+                return;
+            }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            document.getElementById("days1").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours1").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes1").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds1").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Плавный скролл
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
